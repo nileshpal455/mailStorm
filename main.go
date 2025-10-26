@@ -19,7 +19,11 @@ func main() {
 		loadRecipient("./emails.csv", recipientChannel)
 	}()
 
-	go emailWorker(1, recipientChannel)
+	workerCount := 5
+
+	for i := 1; i <= workerCount; i++ {
+		go emailWorker(i, recipientChannel)
+	}
 
 	time.Sleep(2 * time.Second) //Not a good practice but temp we use it to make the main run, otherwise our main will stop and all the goroutine in channel will not run.
 }

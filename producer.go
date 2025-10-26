@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/csv"
-	"fmt"
 	"os"
 )
 
@@ -21,7 +20,7 @@ func loadRecipient(filePath string, ch chan Recipient) error {
 	}
 
 	for _, record := range records[1:] { //Loop is started from index 1 because at index zero variables Name, Index is written and we only want the data.
-		fmt.Println(record)
+		// fmt.Println(record)
 
 		// Get records and send it to consumers. For this we will need queue structure type amd hence we will utilize channels concept.
 
