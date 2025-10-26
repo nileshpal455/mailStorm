@@ -7,6 +7,9 @@ import (
 
 func loadRecipient(filePath string, ch chan Recipient) error {
 
+	defer close(ch) //Without this deadlock will be created its a classic GO ERROR
+	// Because of for loop and channel was not getting closed deadlock was there, as go thought channel will never be closed.
+
 	f, err := os.Open(filePath)
 	if err != nil {
 		return err
