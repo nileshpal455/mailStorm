@@ -6,12 +6,13 @@ import (
 	"os"
 )
 
-func loadRecipient(filePath string) error {
+func loadRecipient(filePath string, ch chan Recipient) error {
 
 	f, err := os.Open(filePath)
 	if err != nil {
 		return err
 	}
+	defer f.Close()
 
 	r := csv.NewReader(f)
 	records, err := r.ReadAll()
@@ -24,6 +25,10 @@ func loadRecipient(filePath string) error {
 
 		// Get records and send it to consumers. For this we will need queue structure type amd hence we will utilize channels concept.
 
+		ch <- Recipient{ //send ->  consumer ->  channels
+			Name:  record[0],
+			Email: record[1],
+		}
 	}
 
 	return nil
