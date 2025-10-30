@@ -1,7 +1,11 @@
 package main
 
 import (
+	"fmt"
+	"log"
+	"net/smtp"
 	"sync"
+	"time"
 )
 
 func emailWorker(id int, ch chan Recipient, wg *sync.WaitGroup) {
@@ -10,5 +14,23 @@ func emailWorker(id int, ch chan Recipient, wg *sync.WaitGroup) {
 
 	for recipient := range ch {
 		// fmt.Println(id, recipient)   We dont need to send now its only for temp. We need to send email.
+
+		smtpHost := "localhost"
+		smtpPort := "1025"
+
+		formattedMsg := fmt.Sprintf("To: %s\r\nSubject:Test Email\r\n\r\n%s\r\n", recipient.Email, "Just testing our email campaign.")
+		msg := []byte(formattedMsg)
+
+		fmt.Printf("Worker %d: Sending email to %s \n", id, recipient.Email)
+
+		err := smtp.SendMail(smtpHost+":"+smtpPort, nil, "nileshpal450@gmail.com", []string{recipient.Email}, msg)
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		time.Sleep(50 * time.Millisecond)
+
+		fmt.Printf("Worker %d: Sent email to %s \n", id, recipient.Email)
+
 	}
 }
